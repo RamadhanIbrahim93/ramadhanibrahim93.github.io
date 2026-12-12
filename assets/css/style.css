@@ -113,7 +113,7 @@ a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-off
 .section.alt .stack li{background:var(--bg)}
 
 /* ---------- small project cards ---------- */
-.mini-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.mini-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
 .mini{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px;display:flex;flex-direction:column;gap:12px}
 .section.alt .mini{background:var(--bg)}
 .mini h3{font-size:19px;font-weight:700;line-height:1.3}
