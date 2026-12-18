@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Systems | Muhammad Ramadhan</title>
-  <meta name="description" content="Business systems and websites built by Muhammad Ramadhan: container inspection, diesel operations, medical management, the company intranet portal and corporate websites.">
+  <meta name="description" content="Business systems and websites built by Muhammad Ramadhan: container inspection, diesel operations, medical management, canteen face recognition, the company intranet portal and corporate websites.">
   <link rel="icon" href="assets/img/favicon.jpg" type="image/jpeg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -43,26 +43,26 @@
           <div>
             <h3>Container Inspection System</h3>
             <p class="status "><i></i>Live</p>
-            <p class="users">Shared by several departments and senior management</p>
+            <p class="users">Used across the company and linked to the ERP</p>
           </div>
           <div class="ba">
-            <div><h4>Before</h4><p>Excel records, paper inspection forms, photos scattered across phones and long email chains.</p></div>
-            <div class="after"><h4>What I built</h4><ul><li>Took over an early AI-generated version, reworked the code and its security, and took it live</li><li>Inspection checklists, photo evidence and loading details in one place</li><li>Role-based access, audit log and rate limiting</li><li>WhatsApp notifications, Excel export and automated daily reports</li></ul></div>
+            <div><h4>Before</h4><p>Inspection photos taken on phones and copied to a PC, records typed into Excel and sent by email to the next team every day.</p></div>
+            <div class="after"><h4>What I built</h4><ul><li>Took over an early AI-built version (one large file on PostgreSQL), split it into modules, moved it to MariaDB, fixed XSS and SQL injection, and took it live</li><li>Checks ISO 6346 container numbers, lorry plates and seal numbers; a seal cannot be used twice</li><li>Edits need a signature and go to an audit log; role-based access and login lockout</li><li>WhatsApp notifications, Excel import and export, and automated daily reports</li><li>Linked to the company ERP, with a vendor role, and growing into a central operations system</li></ul></div>
           </div>
           <ul class="stack"><li>PHP 8.2</li><li>JavaScript</li><li>MariaDB</li><li>PDO</li><li>SheetJS</li><li>PhpSpreadsheet</li><li>Synology / Apache</li></ul>
         </article>
         
         <article class="system">
           <div>
-            <h3>Diesel Operations Management System</h3>
+            <h3>Diesel Operations System</h3>
             <p class="status uat"><i></i>In user acceptance testing</p>
             <p class="users">Built for daily operations</p>
           </div>
           <div class="ba">
-            <div><h4>Before</h4><p>Manual forms and separate Excel files for diesel receiving, issuing and tank transfers, kept separately in different places.</p></div>
-            <div class="after"><h4>What I built</h4><ul><li>All transactions in one shared database</li><li>Closed months locked at database level with triggers</li><li>On-screen signatures and photo upload with compression</li><li>Reports exported to Excel and PDF</li></ul></div>
+            <div><h4>Before</h4><p>Paper slips for every receive and issue with no photo evidence, records typed into Excel, and month-end reports sent by email.</p></div>
+            <div class="after"><h4>What I built</h4><ul><li>One central system for receiving, issuing, tank transfers and daily tank inspections</li><li>Meter readings read from phone photos by on-device OCR in the browser (PaddleOCR on ONNX Runtime)</li><li>Approval flow, on-screen signatures and photo evidence</li><li>Month closing recalculated and locked on the server, backed by database triggers</li><li>Reports exported to Excel and PDF</li></ul></div>
           </div>
-          <ul class="stack"><li>PHP 8.2</li><li>MariaDB 10.11</li><li>mysqli</li><li>Composer</li><li>Dompdf</li><li>PhpSpreadsheet</li><li>nginx + Apache</li></ul>
+          <ul class="stack"><li>PHP 8.2</li><li>MariaDB 10.11</li><li>JavaScript</li><li>ONNX Runtime Web</li><li>PaddleOCR</li><li>Dompdf</li><li>PhpSpreadsheet</li><li>nginx + Apache</li></ul>
         </article>
         
         <article class="system">
@@ -73,9 +73,21 @@
           </div>
           <div class="ba">
             <div><h4>Before</h4><p>A legacy medical application with limited reporting and security.</p></div>
-            <div class="after"><h4>What I built</h4><ul><li>Rebuilt from scratch as a web system</li><li>Panel clinics connect securely through VPN</li><li>Role-based access for each user type</li><li>Family eligibility and subsidy limits by staff level, with operational reports</li></ul></div>
+            <div class="after"><h4>What I built</h4><ul><li>Rebuilt from scratch as a web system</li><li>Panel clinics connect securely through VPN</li><li>Family eligibility and subsidy limits by staff level, with Excel reports</li><li>Automatic email alert when a staff member visits panel clinics twice or more in one day</li><li>PBKDF2 password hashing with automatic upgrade of old passwords, login lockout and role-based access</li></ul></div>
           </div>
-          <ul class="stack"><li>ASP.NET (C#)</li><li>SQL Server</li><li>IIS</li><li>JavaScript</li></ul>
+          <ul class="stack"><li>ASP.NET (C#)</li><li>SQL Server</li><li>IIS</li><li>JavaScript</li><li>ClosedXML</li></ul>
+        </article>
+        <article class="system">
+          <div>
+            <h3>Canteen Face Recognition System</h3>
+            <p class="status uat"><i></i>Waiting for UAT approval</p>
+            <p class="users">About 500 staff, at a canteen kiosk</p>
+          </div>
+          <div class="ba">
+            <div><h4>Before</h4><p>A legacy fingerprint system that few staff could use. Most meal claims were written on paper, then typed into Excel and calculated by hand.</p></div>
+            <div class="after"><h4>What I built</h4><ul><li>Staff claim meals by face at a kiosk and confirm on screen</li><li>Stops one person claiming meals with another person's ID</li><li>Role-based web pages with audit log, payroll cut-off lock and CSV reports</li><li>Runs in Docker on a Synology NAS; staff photos sync from the database automatically</li><li>Integration with Hikvision face terminals through their API (ISAPI)</li></ul></div>
+          </div>
+          <ul class="stack"><li>Python</li><li>Flask</li><li>DeepFace</li><li>OpenCV</li><li>SQL Server (pyodbc)</li><li>Docker</li><li>gunicorn</li></ul>
         </article>
         
         <article class="system">
@@ -86,7 +98,7 @@
           </div>
           <div class="ba">
             <div><h4>Before</h4><p>No single starting page for staff to reach internal systems, forms, policies and IT notices.</p></div>
-            <div class="after"><h4>What I built</h4><ul><li>Staff portal set as the browser homepage on every company PC through Active Directory Group Policy</li><li>One entry point to internal systems, reports, IT and HR forms, policies and SOPs</li><li>IT security announcements (e.g. a phishing guide) and bilingual BM/EN notices</li></ul></div>
+            <div class="after"><h4>What I built</h4><ul><li>Staff portal set as the browser homepage on every company PC through Active Directory Group Policy</li><li>One entry point to internal systems, reports, IT and staff forms, policies and SOPs</li><li>IT security announcements (e.g. a phishing guide) and bilingual BM/EN notices, updated from a simple CSV file</li></ul></div>
           </div>
           <ul class="stack"><li>HTML / CSS</li><li>JavaScript</li><li>Active Directory Group Policy</li></ul>
         </article>
